@@ -167,6 +167,28 @@ def main():
     print(f"  N_epochs={len(gm)}, G_std={std_mmag:.2f} mmag (flat; rules out EB/ellipsoidal)")
     assert len(gm) == 111 and std_mmag < 5.0
 
+    print("\n=== 4. VERIFYING ANDRAE+23 DISK/SPLASH EXCLUSION & HEJAZI+22 CALIBRATION ===")
+    hj_path = DATA_DIR / "hejazi22_x_andrae23_calibration.csv"
+    assert hj_path.exists(), "Missing Hejazi+22 x Andrae+23 calibration CSV"
+    hj = pd.read_csv(hj_path)
+    cool = hj[(hj["teff_xgboost"] >= 3650) & (hj["teff_xgboost"] <= 4050)]
+    dm = cool[cool["cls"] == "dM"]
+    n_dm_fp = int((dm["mh_xgboost"] <= -0.95).sum())
+    clean_teff = cool[cool["teff_hejazi_n"] <= 3550]
+    sel95 = clean_teff[clean_teff["mh_xgboost"] <= -0.95]
+    n_true_mp = int((sel95["mh_hejazi_n"] <= -0.70).sum())
+    med_true = float(sel95["mh_hejazi_n"].median())
+    print(f"  Hejazi+22 x Andrae+23 total={len(hj)}, cool (3650-4050 K)={len(cool)}")
+    print(f"  Disk dM false positives at mh_xgboost <= -0.95: {n_dm_fp}/{len(dm)} ({100*n_dm_fp/len(dm):.2f}%)")
+    print(f"  Hejazi reliable Teff<=3550 K purity at mh_xgboost <= -0.95: {n_true_mp}/{len(sel95)} ({100*n_true_mp/len(sel95):.1f}%) true [M/H] <= -0.70, median={med_true:.2f}")
+    assert len(dm) == 1507 and n_dm_fp == 0, f"Unexpected dM false positives: {n_dm_fp}/{len(dm)}"
+    assert len(sel95) == 19 and n_true_mp == 17, f"Unexpected clean-Teff purity: {n_true_mp}/{len(sel95)}"
+
+    prim = cat[cat["tier"].isin(["GOLD-FLAGSHIP", "SILVER-FLAGSHIP"])]
+    n_disk_excl = int((prim["andrae23_mh_xgboost"] <= -0.95).sum())
+    print(f"  Primary hosts excluding disk/Splash (mh_xgboost <= -0.95): {n_disk_excl}/6 -> {prim[prim['andrae23_mh_xgboost'] <= -0.95]['simbad_name'].tolist()}")
+    assert n_disk_excl == 4, f"Expected 4 disk-excluded hosts, got {n_disk_excl}"
+
     print("\nALL OFFLINE VERIFICATION CHECKS PASSED.")
 
 
