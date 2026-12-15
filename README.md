@@ -1,5 +1,7 @@
 # Gaia DR4 Extragalactic-Origin Exoplanet & Substellar Companion Census
 
+**Live Entries:** [SkyDex (`extragalactic-origin-host-planets` Hunt)](https://skydex.org/gaia-dr4-extragalactic-lp-730-23) · [Hence Finding](https://www.hence.pub/f/26d9501c-37c3-4e53-ac2a-8d43c0e735ae)
+
 An all-sky 6D Galactocentric kinematic, chemical, and raw per-CCD astrometric vetting census of all **9,595 ESA Gaia DR4 exoplanet candidates** (`gaiadr4.gaia_exoplanet_candidates`), identifying **6 previously unreported retrograde and Gaia-Sausage-Enceladus (GSE) extragalactic-origin exoplanet & substellar companion candidates** — benchmarked against the entire NASA Exoplanet Archive (`5,465` confirmed planets with Gaia DR4 6D kinematics, of which only **2** contested hosts sit in the kinematic halo).
 
 ![All-Sky Gaia DR4 Extragalactic Exoplanet Census](results/fig1_galactocentric_extragalactic_census.png)

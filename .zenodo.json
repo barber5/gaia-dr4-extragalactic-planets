@@ -1,0 +1,34 @@
+{
+  "title": "ESA Gaia DR4 Extragalactic-Origin Exoplanet and Substellar Companion Census: Six Retrograde and Gaia-Sausage-Enceladus Candidates Verified with Raw Per-CCD Epoch Astrometry",
+  "description": "An all-sky 6D Galactocentric kinematic, chemical, and raw per-CCD astrometric vetting census of all 9,595 ESA Gaia DR4 exoplanet candidates (gaiadr4.gaia_exoplanet_candidates), benchmarked against all 5,465 confirmed NASA Exoplanet Archive planets with Gaia DR4 6D kinematics (where only 2 contested host stars—BD+20 2457 and Kapteyn's Star—occupy the kinematic halo at v_Toomre >= 210 km/s). Using bias-corrected Gaia DR4 parallaxes, proper-motion tangential-velocity checks (eliminating 9 faint M-dwarf RVS velocity outliers), SIMBAD/NEA/ExoFOP/SkyDex/Zenodo/arXiv prior-literature audits, equal-mass twin-binary RV falsification, and independent fits to raw per-CCD ESA Gaia DR4 EPOCH_ASTROMETRY (DATA_STRUCTURE=DATAMODEL_STANDARD), we identify 6 previously unreported retrograde (L_z < 0) and Gaia-Sausage-Enceladus (e >= 0.88) exoplanet and low-mass brown-dwarf candidates: 4 Gold multi-orbit systems—LP 730-23 (Gaia-ASOI-04289, L_z = -574, 11.5–12.0 M_Jup), G 17-27 (Gaia-ASOI-04471, L_z = +135, clean GSP-Spec [M/H] = -1.16, twin >12σ ruled out), WT 697 (Gaia-ASOI-06281, v_tan = 391 km/s, L_z = -292, twin >7σ ruled out), and LP 888-25 (Gaia-ASOI-00039, DR3+DR4 GSE, 3.7 orbits)—all showing zero 2ψ/3ψ scan-angle residual (Δχ² = 0.7–4.4 for 4 dof), plus 2 Silver single-cycle candidates—LP 576-37 (Gaia-ASOI-02496, 71 pc, L_z = -896, 4.6–5.3 M_Jup) and LP 719-26 (Gaia-ASOI-03578, 27.4σ, clean low-α GSE [M/H] = -0.74, [α/Fe] = +0.18, twin >20σ ruled out)—along with 3 documented controls (G 165-38, TYC 3039-527-1, UCAC4 066-016486) and a zero-network offline verification script (verify_offline.py).",
+  "upload_type": "dataset",
+  "creators": [
+    {
+      "name": "Barber, Rick"
+    }
+  ],
+  "keywords": [
+    "Gaia DR4",
+    "exoplanets",
+    "extragalactic planets",
+    "Gaia-Sausage-Enceladus",
+    "retrograde halo",
+    "astrometry",
+    "epoch astrometry",
+    "subdwarfs",
+    "brown dwarfs"
+  ],
+  "license": "MIT",
+  "related_identifiers": [
+    {
+      "identifier": "https://skydex.org/gaia-dr4-extragalactic-lp-730-23",
+      "relation": "isReferencedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://www.hence.pub/f/26d9501c-37c3-4e53-ac2a-8d43c0e735ae",
+      "relation": "isReferencedBy",
+      "scheme": "url"
+    }
+  ]
+}
